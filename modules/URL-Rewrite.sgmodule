@@ -1,0 +1,559 @@
+#!name=URL 重写合集
+#!desc=包含广告与统计请求拦截、购物网站 HTTPS 升级及 Google 域名跳转。Google 跳转保留路径和查询参数。软件主页跳转默认关闭。
+
+[URL Rewrite]
+# Surge Mac 6
+# 只升级明文 HTTP，保留完整路径和查询参数。HTTPS 不会再次命中。
+^http://((?:www\.)?(?:taobao\.com|jd\.com|mi\.com|suning\.com|yhd\.com)|you\.163\.com)(?::80)?((?:[/?].*)?)$ https://$1$2 302
+^http://((?:(?:coupon|h5|item|newcz|p|so)\.)?m\.jd\.com)(?::80)?((?:[/?].*)?)$ https://$1$2 302
+
+# Google 跳转。仅处理原规则中这些明确的域名，保留搜索参数。
+^https?://(?:www\.)?(?:g\.cn|google\.cn|google\.com\.(?:hk|tw|sg|au|br|mx|my|tr|vn|ph|ar|co|pe|eg|sa|pk))((?:[/?].*)?)$ https://www.google.com$1 302
+
+# 广告及统计拦截。HTTPS 仅在已有 MITM 生效的主机上匹配。
+# 省略了跨站脚本替换、旧版接口重写、无主机限制的参数替换及易误拦的通用接口。
+
+
+# 运营商注入脚本
+^https?://c\.minisplat\.cn(?::[0-9]+)?(?:[/?]|$) _ reject
+^https?://c1\.minisplat\.cn(?::[0-9]+)?(?:[/?]|$) _ reject
+^https?://cache\.changjingyi\.cn(?::[0-9]+)?(?:[/?]|$) _ reject
+^https?://cache\.gclick\.cn(?::[0-9]+)?(?:[/?]|$) _ reject
+
+# 浏览器劫持
+^https?://m\.coolaiy\.com/b\.php(?:\?|$) _ reject
+^https?://www\.babyye\.com/b\.php(?:\?|$) _ reject
+^https?://www\.gwv7\.com/b\.php(?:\?|$) _ reject
+^https?://www\.likeji\.net/b\.php(?:\?|$) _ reject
+
+# 铁通
+^https?://211\.98\.70\.226:8080/ _ reject
+^https?://211\.98\.71\.195:8080/ _ reject
+^https?://211\.98\.71\.196:8080/ _ reject
+
+# 腾讯
+^https?://api5\.futunn\.com/ad/ _ reject
+^https?://bla\.gtimg\.com/qqlive/\d{6}.+\.png _ reject
+^https?://mmgr\.gtimg\.com/gjsmall/qiantu/upload/ _ reject
+^https?://mp\.weixin\.qq\.com/mp/(?:ad_video|advertisement_report|getappmsgad)(?:[/?]|$) _ reject
+^https?://mtteve\.beacon\.qq\.com/analytics _ reject
+^https?://qt\.qq\.com/lua/mengyou/get_splash_screen_info _ reject
+^https?://r\.inews\.qq\.com/(?:getBannerAds|getFullScreenPic)(?:[/?]|$) _ reject
+^https?://r\.inews\.qq\.com/getSplash\?apptype=ios&startarticleid=&__qnr= _ reject
+^https?://splashqqlive\.gtimg\.com/website/\d{6} _ reject
+^https?://szextshort\.weixin\.qq\.com/cgi-bin/mmoc-bin/ad/ _ reject
+^https?://y\.gtimg\.cn/music/common/upload/targeted_ads _ reject
+
+# 新浪
+^https?://edit\.sinaapp\.com/ua\?t=adv _ reject
+^https?://free\.sinaimg\.cn/u1\.img\.mobile\.sina\.cn _ reject
+^https?://simg\.s\.weibo\.com/.+_ios\d{2}\.gif _ reject
+^https?://storage\.wax\.weibo\.com/\w+\.(png|jpg|mp4) _ reject
+^https?://u1\.img\.mobile\.sina\.cn/public/files/image/\d{3}x\d{2,4}.+(png|jpg|mp4) _ reject
+
+# 优酷
+^https?://(?:iyes|(?:api|hd)\.mobile)\.youku\.com/adv(?:[/?]|$) _ reject
+^https?://ad\.api\.3g\.youku\.com(?::[0-9]+)?(?:[/?]|$) _ reject
+^https?://api\.appsdk\.soku\.com/(bg|tag)/r _ reject
+^https?://api\.k\.sohu\.com/api/channel/ad/ _ reject
+^https?://m\.youku\.com/video/libs/iwt\.js(?:\?|$) _ reject
+^https?://pic\.k\.sohu\.com/img8/wb/tj/ _ reject
+^https?://r\.l\.youku\.com/rec_at_click _ reject
+^https?://r1\.ykimg\.com/\w{30,35}\.jpg _ reject
+^https?://r1\.ykimg\.com/material/.+/\d{3,4}-\d{4} _ reject
+^https?://r1\.ykimg\.com/material/.+/\d{6}/\d{4}/ _ reject
+
+# 网易
+^https?://(?:[A-Za-z0-9-]+\.)+127\.net/ad(?:[/?]|$) _ reject
+^https?://client\.mail\.163\.com/apptrack/confinfo/searchMultiAds _ reject
+^https?://dsp-impr2\.youdao\.com/adload\.s\? _ reject
+^https?://g1\.163\.com/madfeedback _ reject
+^https?://img1\.126\.net/.+dpi=\w{7,8} _ reject
+^https?://interface\.music\.163\.com/eapi/ad/ _ reject
+^https?://mimg\.127\.net/external/smartpop-manger\.min\.js(?:\?|$) _ reject
+^https?://nex\.163\.com/q _ reject
+^https?://oimage([a-z])([0-9])\.ydstatic\.com/.+?&product=adpublish _ reject
+^https?://p[4](c)?\.music\.126\.net/\w+==/10995\d{13}\.jpg$ _ reject
+^https?://sp\.kaola\.com/api/openad _ reject
+^https?://support\.you\.163\.com/xhr/boot/getBootMedia\.json(?:\?|$) _ reject
+
+# 知乎
+^https?://api\.zhihu\.com/ad-style-service _ reject
+^https?://api\.zhihu\.com/banner _ reject
+^https?://api\.zhihu\.com/market/popover _ reject
+^https?://api\.zhihu\.com/zst/events _ reject
+^https?://www\.zhihu\.com/api/v4/community-ad/ _ reject
+
+# 追书神器
+^https?://(api|b)\.zhuishushenqi\.com/advert _ reject
+^https?://api\.zhuishushenqi\.com/splashes/ios _ reject
+^https?://api01pbmp\.zhuishushenqi\.com/gameAdvert _ reject
+
+# 搜狐
+^https?://agn\.aty\.sohu\.com/m(?:[/?]|$) _ reject
+^https?://api\.k\.sohu\.com/api/news/adsense _ reject
+^https?://hui\.sohu\.com/predownload2(?:[/?]|$) _ reject
+^https?://m\.aty\.sohu\.com/openload(?:[/?]|$) _ reject
+^https?://mmg\.aty\.sohu\.com/mqs(?:[/?]|$) _ reject
+^https?://mmg\.aty\.sohu\.com/pvlog(?:[/?]|$) _ reject
+^https?://s\.go\.sohu\.com/adgtr/\?gbcode= _ reject
+
+# 百度
+^https?://afd\.baidu\.com/afd/entry _ reject
+^https?://als\.baidu\.com/clog/clog _ reject
+^https?://baichuan\.baidu\.com/rs/adpmobile/launch _ reject
+^https?://bj\.bcebos\.com/fc-feed/0/pic/ _ reject
+^https?://c\.tieba\.baidu\.com/\w+/\w+/(?:newlog|mlog)(?:[/?]|$) _ reject
+^https?://c\.tieba\.baidu\.com/c/s/logtogether\?cmd= _ reject
+^https?://gss0\.bdstatic\.com/.+/static/wiseindex/img/bd_red_packet\.png _ reject
+^https?://issuecdn\.baidupcs\.com/issue/netdisk/guanggao/ _ reject
+^https?://sm\.domobcdn\.com/ugc/\w/ _ reject
+^https?://tb1\.bdstatic\.com/tb/cms/ngmis/adsense/[^/?]+\.jpg(?:\?|$) _ reject
+^https?://update\.pan\.baidu\.com/statistics _ reject
+^https?://wapwenku\.baidu\.com/view/fengchao/ _ reject
+^https?://wapwenku\.baidu\.com/view/fengchaoTwojump/ _ reject
+^https?://wenku\.baidu\.com/shifen/ _ reject
+
+# 百度贴吧
+^https?://c\.tieba\.baidu\.com/c/s/splashSchedule _ reject
+^https?://cover\.baidu\.com/cover/page/dspSwitchAds/ _ reject
+
+# 墨迹天气
+^https?://ad\.api\.moji\.com/ad/log/stat _ reject
+^https?://ast\.api\.moji\.com/assist/ad/moji/stat _ reject
+^https?://cdn\.moji\.com/adlink/avatarcard _ reject
+^https?://cdn\.moji\.com/adlink/common _ reject
+^https?://cdn\.moji\.com/adlink/splash/ _ reject
+^https?://cdn\.moji\.com/advert/ _ reject
+^https?://cdn2\.moji002\.com/webpush/ad2/ _ reject
+^https?://show\.api\.moji\.com/json/showcase/getAll _ reject
+^https?://stat\.moji\.com(?::[0-9]+)?(?:[/?]|$) _ reject
+^https?://storage\.360buyimg\.com/kepler-app _ reject
+
+# 小米
+^https?://api\.jr\.mi\.com/v1/adv/ _ reject
+
+# 中国联通
+^https?://m\.client\.10010\.com/mobileService/(?:activity|customer)/(?:get_client_adv|get_startadv)(?:[/?]|$) _ reject
+^https?://m\.client\.10010\.com/uniAdmsInterface/(getHomePageAd|getWelcomeAd) _ reject
+^https?://m1\.ad\.10010\.com/noticeMag/images/imageUpload/2\d{3} _ reject
+^https?://res\.mall\.10010\.cn/mall/common/js/fa\.js\?referer= _ reject
+
+# 凤凰网
+^https?://api\.newad\.ifeng\.com/ClientAdversApi1508\?adids= _ reject
+^https?://c1\.ifengimg\.com/.+_w1080_h1410\.jpg _ reject
+^https?://exp\.3g\.ifeng\.com/coverAdversApi\?gv=. _ reject
+^https?://ifengad\.3g\.ifeng\.com/ad/pv\.php\?stat= _ reject
+^https?://iis1\.deliver\.ifeng\.com/getmcode\?adid= _ reject
+
+# 京东
+^https?://bdsp-x\.jd\.com/adx/ _ reject
+^https?://m\.360buyimg\.com/mobilecms/s640x1136_jfs/ _ reject
+^https?://ms\.jr\.jd\.com/gw/generic/base/na/m/adInfo _ reject
+
+# 淘宝
+^https?://gw\.alicdn\.com/tfs/.+-1125-1602 _ reject
+
+# 豆瓣
+^https?://api\.douban\.com/v2/app_ads/common_ads _ reject
+^https?://frodo\.douban\.com/api/v2/movie/banner _ reject
+^https?://img\d\.doubanio\.com/view/dale-online/dale_ad/ _ reject
+
+# 斗鱼
+^https?://capi\.douyucdn\.cn/lapi/sign/app(api)?/getinfo\?client_sys=ios _ reject
+^https?://capi\.douyucdn\.cn/api/v1/getStartSend\?client_sys=ios(?:&|$) _ reject
+^https?://douyucdn\.cn/.+/appapi/getinfo _ reject
+^https?://rtbapi\.douyucdn\.cn/japi/sign/app/getinfo _ reject
+^https?://staticlive\.douyucdn\.cn/.+/getStartSend _ reject
+^https?://staticlive\.douyucdn\.cn/upload/signs/ _ reject
+
+# 饿了么
+^https?://m\.elecfans\.com/static/js/ad\.js(?:\?|$) _ reject
+^https?://www1\.elecfans\.com/www/delivery/ _ reject
+
+# 喜马拉雅
+^https?://adse\.ximalaya\.com/ting/feed\?appid= _ reject
+^https?://adse\.ximalaya\.com/ting/loading\?appid= _ reject
+^https?://adse\.ximalaya\.com/ting\?appid= _ reject
+^https?://fdfs\.xmcdn\.com/group21/M03/E7/3F/ _ reject
+^https?://fdfs\.xmcdn\.com/group21/M0A/95/3B/ _ reject
+^https?://fdfs\.xmcdn\.com/group22/M00/92/FF/ _ reject
+^https?://fdfs\.xmcdn\.com/group22/M05/66/67/ _ reject
+^https?://fdfs\.xmcdn\.com/group22/M07/76/54/ _ reject
+^https?://fdfs\.xmcdn\.com/group23/M01/63/F1/ _ reject
+^https?://fdfs\.xmcdn\.com/group23/M04/E5/F6/ _ reject
+^https?://fdfs\.xmcdn\.com/group23/M07/81/F6/ _ reject
+^https?://fdfs\.xmcdn\.com/group23/M0A/75/AA/ _ reject
+^https?://fdfs\.xmcdn\.com/group24/M03/E6/09/ _ reject
+^https?://fdfs\.xmcdn\.com/group24/M07/C4/3D/ _ reject
+^https?://fdfs\.xmcdn\.com/group25/M05/92/D1/ _ reject
+
+# 掌阅
+^https?://book\.img\.ireader\.com/group6/M00 _ reject
+
+# 易车
+^https?://api\.ycapp\.yiche\.com/appnews/getadlist _ reject
+^https?://api\.ycapp\.yiche\.com/yicheapp/getadlist _ reject
+^https?://api\.ycapp\.yiche\.com/yicheapp/getappads/ _ reject
+
+# Youtube++
+^https?://api\.catch\.gift/api/v3/pagead/ _ reject
+
+# 天山直播
+^https?://www\.tsytv\.com\.cn/api/app/ios/ads(?:[/?]|$) _ reject
+
+# 肯德基
+^https?://res\.kfc\.com\.cn/advertisement/ _ reject
+
+# 首约汽车
+^https?://img\.yun\.01zhuanche\.com/statics/app/advertisement/.+-750-1334 _ reject
+
+# 神舟汽车
+^https?://img01\.10101111cdn\.com/adpos/share/ _ reject
+
+# 海盐
+^https?://img\.ihytv\.com/material/adv/img/ _ reject
+
+# 美团
+^https?://img\.meituan\.net/midas/ _ reject
+^https?://p\d\.meituan\.net/(mmc|wmbanner)/ _ reject
+
+# QQ 同步助手
+^https?://mmgr\.gtimg\.com/gjsmall/qqpim/public/ios/splash/.+/\d{4}_\d{4} _ reject
+
+# 界面新闻
+^https?://img\.jiemian\.com/ads/ _ reject
+
+# 汽车之家
+^https?://adproxy\.autohome\.com\.cn/AdvertiseService/ _ reject
+
+# 当当
+^https?://img\d{2}\.ddimg\.cn/upload_img/.+/670x900 _ reject
+^https?://img\d{2}\.ddimg\.cn/upload_img/.+/750x1064 _ reject
+
+# 来疯直播
+^https?://api\.laifeng\.com/v1/start/ads _ reject
+
+# 抖音
+^https?://(?:[A-Za-z0-9-]+\.)+pstatp\.com/img/ad(?:[/?]|$) _ reject
+^https?://(?:[A-Za-z0-9-]+\.)+snssdk\.com/api/ad/ _ reject
+^https?://aweme\.snssdk\.com/aweme/v1/screen/ad/ _ reject
+^https?://aweme\.snssdk\.com/service/2/app_log(?:[/?]|$) _ reject
+^https?://sf\w-ttcdn-tos\.pstatp\.com/obj/web\.business\.image _ reject
+
+# 下厨房
+^https?://api\.xiachufang\.com/v2/ad/ _ reject
+
+# Facebook
+^https?://connect\.facebook\.net/en_US/fbadnw\.js(?:\?|$) _ reject
+
+# 快递100
+^https?://qzonestyle\.gtimg\.cn/qzone/biz/gdt/mob/sdk/ios/v2/ _ reject
+^https?://cdn\.kuaidi100\.com/images/open/appads _ reject
+
+# 小米运动
+^https?://api-mifit\.huami\.com/discovery/mi/discovery/homepage_ad\? _ reject
+^https?://api-mifit\.huami\.com/discovery/mi/discovery/sleep_ad\? _ reject
+^https?://api-mifit\.huami\.com/discovery/mi/discovery/sport_ad\? _ reject
+^https?://api-mifit\.huami\.com/discovery/mi/discovery/sport_summary_ad\? _ reject
+^https?://api-mifit\.huami\.com/discovery/mi/discovery/sport_training_ad\? _ reject
+^https?://api-mifit\.huami\.com/discovery/mi/discovery/step_detail_ad\? _ reject
+^https?://api-mifit\.huami\.com/discovery/mi/discovery/training_video_ad\? _ reject
+
+# Weico
+^https?://overseas\.weico\.cc/portal\.php\?a=get_coopen_ads _ reject
+
+# StarFans
+^https?://g\.cdn\.pengpengla\.com/starfantuan/boot-screen-info/ _ reject
+
+# Discuz
+^https?://discuz\.gtimg\.cn/cloud/scripts/discuz_tips\.js(?:\?|$) _ reject
+
+# 果盘游戏
+^https?://sapi\.guopan\.cn/get_buildin_ad _ reject
+
+# 驾考宝典
+^https?://789\.kakamobi\.cn/.+adver _ reject
+^https?://smart\.789\.image\.mucang\.cn/advert _ reject
+
+# 招商银行
+^https?://pic1cdn\.cmbchina\.com/appinitads/ _ reject
+
+# Cmblife
+^https?://mlife\.cmbchina\.com/ClientFace(Service)?/getAdvertisement\.json _ reject
+^https?://mlife\.cmbchina\.com/ClientFace(Service)?/preCacheAdvertise\.json _ reject
+
+# ElongClient
+^https?://123\.59\.30\.10/adv/advInfos(?:[/?]|$) _ reject
+
+# AiRav
+^https?://image\.airav\.cc/AirADPic/.+\.gif _ reject
+^https?://m\.airav\.cc/images/Mobile_popout_cn\.gif(?:\?|$) _ reject
+
+# 花生地铁
+^https?://cmsapi\.wifi8\.com/v1/emptyAd/info _ reject
+^https?://cmsapi\.wifi8\.com/v2/adNew/config _ reject
+
+# AppSo
+^https?://sso\.ifanr\.com/jiong/IOS/appso/splash/ _ reject
+
+# 懒人听书
+^https?://118\.178\.214\.118/yyting/advertclient/ClientAdvertList\.action _ reject
+^https?://dapis\.mting\.info/yyting/advertclient/ClientAdvertList\.action _ reject
+
+# 熊猫直播
+^https?://static\.api\.m\.panda\.tv/index\.php\?method=clientconf\.firstscreen&__version=(play_cnmb|(\d+\.){0,3}\d+)&__plat=ios&__channel=appstore _ reject
+
+# 微吼
+^https?://api\.app\.vhall\.com/v5/000/webinar/launch _ reject
+
+# 天天狼人杀
+^https?://img\.53site\.com/Werewolf/AD/ _ reject
+^https?://werewolf\.53site\.com/Werewolf/.+/getAdvertise\.php _ reject
+
+# Apple
+^https?://a\.applovin\.com/.+/ad(?:[/?]|$) _ reject
+
+# 微医
+^https?://app\.wy\.guahao\.com/json/white/dayquestion/getpopad _ reject
+
+# 车来了
+^https?://api\.chelaile\.net\.cn/adpub/ _ reject
+^https?://api\.chelaile\.net\.cn/goocity/advert/ _ reject
+^https?://atrace\.chelaile\.net\.cn/adpub/ _ reject
+^https?://atrace\.chelaile\.net\.cn/exhibit\?&adv_image _ reject
+^https?://pic1\.chelaile\.net\.cn/adv/ _ reject
+
+# 1钱包
+^https?://d\.1qianbao\.com/youqian/ads/ _ reject
+
+# 火猫直播
+^https?://api\.huomao\.com/channels/loginAd _ reject
+
+# 快看漫画
+^https?://api\.kkmh\.com/v\d/(ad|advertisement)/ _ reject
+
+# 当当阅读
+^https?://e\.dangdang\.com/media/api.+\?action=getDeviceStartPage _ reject
+
+# 什么值得买
+^https?://api\.smzdm\.com/v1/util/loading _ reject
+^https?://api\.smzdm\.com/v2/util/banner _ reject
+
+# 飞常准
+^https?://app\.veryzhun\.com/ad/admob _ reject
+
+# 凤凰秀
+^https?://api\.fengshows\.com/api/launchAD _ reject
+
+# 人人视频
+^https?://img\.rr\.tv/banner/.+\.jpg _ reject
+
+# 人人影视
+^https?://ctrl\.(?:playcvn|zmzapi)\.net/app/ads(?:[/?]|$) _ reject
+
+# 老司机
+^https?://api\.laosiji\.com/user/startpage/ _ reject
+
+# 同花顺 Pro
+^https?://adm\.10jqka\.com\.cn/interface/getads\.php(?:\?|$) _ reject
+
+# 杭州市民卡
+^https?://smkmp\.96225\.com/smkcenter/ad/.+/adBanner _ reject
+
+# 杭州公交
+^https?://m\.ibuscloud\.com/v2/app/getStartPage _ reject
+
+# 埋堆堆
+^https?://api\.mddcloud\.com\.cn/api/ad/getClassAd\.action _ reject
+^https?://api\.mddcloud\.com\.cn/api/advert/getHomepage\.action _ reject
+
+# 叨鱼
+^https?://daoyu\.sdo\.com/api/userCommon/getAppStartAd _ reject
+
+# Keep
+^https?://api\.gotokeep\.com/ads(?:[/?]|$) _ reject
+
+# iSafePlay
+^https?://aarkissltrial\.secure2\.footprint\.net/v1/ads(?:[/?]|$) _ reject
+^https?://rm\.aarki\.net/v1/ads(?:[/?]|$) _ reject
+
+# 飞猪
+^https?://acs\.m\.taobao\.com/gw/mtop\.trip\.activity\.querytmsresources/1\.0\?type=originaljson _ reject
+
+# 动卡空间
+^https?://m\.creditcard\.ecitic\.com/citiccard/mbk/[^?]+/appStartAdv(?:[/?]|$) _ reject
+
+# 好奇心日报
+^https?://app3\.qdaily\.com/app3/boot_advertisements\.json _ reject
+
+# 分期乐
+^https?://fm\.fenqile\.com/routev2/other/getfloatAd\.json _ reject
+^https?://fm\.fenqile\.com/routev2/other/startImg\.json _ reject
+
+# 顺丰蜂巢
+^https?://consumer\.fcbox\.com/v1/ad/OpeningAdInfo/ _ reject
+
+# 威锋
+^https?://api\.feng\.com/.*?Claunch_screen _ reject
+^https?://fengplus\.feng\.com/index\.php\?r=api/slide/.+Ads _ reject
+
+# 咪咕
+^https?://ggic\.cmvideo\.cn/ad/ _ reject
+^https?://ggic2\.cmvideo\.cn/ad/ _ reject
+^https?://ggv\.cmvideo\.cn/v1/iflyad/ _ reject
+
+# 太平洋电脑网
+^https?://agent-count\.pconline\.com\.cn/counter/adAnalyse/ _ reject
+^https?://ivy\.pchouse\.com\.cn/adpuba/ _ reject
+
+# 开源中国
+^https?://www\.oschina\.net/action/apiv2/get_launcher _ reject
+
+# ofo
+^https?://activity2\.api\.ofo\.com/ofo/Api/v2/ads(?:[/?]|$) _ reject
+^https?://ma\.ofo\.com/ads(?:[/?]|$) _ reject
+^https?://supportda\.ofo\.com/adaction\? _ reject
+
+# 四季线上影视
+^https?://service\.4gtv\.tv/4gtv/Data/ADLog _ reject
+^https?://service\.4gtv\.tv/4gtv/Data/GetAD _ reject
+
+# 爱回收
+^https?://gw\.aihuishou\.com/app-portal/home/getadvertisement _ reject
+
+# 58同城
+^https?://(?:[A-Za-z0-9-]+\.)+58cdn\.com\.cn/brandads/ _ reject
+^https?://app\.58\.com/api/home/advertising/ _ reject
+^https?://app\.58\.com/api/home/appadv/ _ reject
+^https?://app\.58\.com/api/home/invite/popupAdv _ reject
+^https?://app\.58\.com/api/log/ _ reject
+
+# 多看
+^https?://www\.duokan\.com/promotion_day _ reject
+
+# TikTok
+^https?://api\d?\.tiktokv\.com/api/ad/ _ reject
+^https?://api\d?\.musical\.ly/api/ad/ _ reject
+
+# 漫画人
+^https?://mangaapi\.manhuaren\.com/v1/public/getStartPageAds _ reject
+
+# 秒拍
+^https?://b-api\.ins\.miaopai\.com/1/ad/ _ reject
+
+# 迅雷
+^https?://images\.client\.vip\.xunlei\.com/.+/advert/ _ reject
+
+# 天气通
+^https?://tqt\.weibo\.cn/.+advert\.index _ reject
+^https?://tqt\.weibo\.cn/overall/redirect\.php\?r=tqt_sdkad _ reject
+^https?://tqt\.weibo\.cn/overall/redirect\.php\?r=tqtad _ reject
+
+# 运动世界
+^https?://(?:[A-Za-z0-9-]+\.)+iydsj\.com/api/[^?]+/ad(?:[/?]|$) _ reject
+
+# 雅思
+^https?://cdn\.tiku\.zhan\.com/banner _ reject
+
+# 美味不用等
+^https?://capi\.mwee\.cn/app-api/V12/app/getstartad _ reject
+
+# AcFun
+^https?://aes\.acfun\.cn/s\?adzones _ reject
+
+# 讯飞
+^https?://imeclient\.openspeech\.cn/adservice/ _ reject
+
+# Yahoo
+^https?://m\.yap\.yahoo\.com/v18/getAds\.do(?:\?|$) _ reject
+
+# 抱抱
+^https?://www\.myhug\.cn/ad/ _ reject
+
+# 穷游
+^https?://open\.qyer\.com/qyer/startpage/ _ reject
+^https?://media\.qyer\.com/ad/ _ reject
+
+# 肆客足球
+^https?://api\.qiuduoduo\.cn/guideimage _ reject
+
+# 萤石云视频
+^https?://i\.ys7\.com/api/ads(?:[/?]|$) _ reject
+
+# 电视家
+^https?://api\.gaoqingdianshi\.com/api/v2/ad(?:[/?]|$) _ reject
+
+# 虎扑
+^https?://games\.mobileapi\.hupu\.com/interfaceAdMonitor _ reject
+
+# 一点万象
+^https?://app\.mixcapp\.com/mixc/api/v2/ad(?:[/?]|$) _ reject
+
+# WiFi共享大师
+^https?://nochange\.ggsafe\.com/ad/ _ reject
+
+# 蜗牛睡眠
+^https?://snailsleep\.net/snail/v1/adTask/ _ reject
+^https?://snailsleep\.net/snail/v1/screen/qn/get\? _ reject
+
+# 无他
+^https?://api-release\.wuta-cam\.com/ad_tree _ reject
+^https?://res-release\.wuta-cam\.com/json/ads_component_cache\.json _ reject
+
+# 向日葵
+^https?://slapi\.oray\.net/client/ad(?:[/?]|$) _ reject
+
+# 其他
+^https?://cdn\.api\.fotoable\.com/Advertise/ _ reject
+^https?://counter\.ksosoft\.com/ad\.php(?:\?|$) _ reject
+^https?://creatives\.ftimg\.net/ads(?:[/?]|$) _ reject
+^https?://dd\.iask\.cn/ddd/adAudit _ reject
+^https?://huichuan\.sm\.cn/jsad _ reject
+^https?://iflow\.uczzd\.cn/log/ _ reject
+^https?://iphone265g\.com/templates/iphone/bottomAd\.js(?:\?|$) _ reject
+^https?://m[A-Za-z0-9-]+\.china\.com\.cn/statics/sdmobile/js/ad(?:\.js)?(?:\?|$) _ reject
+^https?://m[A-Za-z0-9-]+\.china\.com\.cn/statics/sdmobile/js/mobile\.advert\.js(?:\?|$) _ reject
+^https?://mobile-pic\.cache\.iciba\.com/feeds_ad/ _ reject
+^https?://player\.hoge\.cn/advertisement\.swf(?:\?|$) _ reject
+^https?://ress\.dxpmedia\.com/appicast/ _ reject
+^https?://s3\.pstatp\.com/inapp/TTAdblock\.css _ reject
+^https?://sdk\.99shiji\.com/ad/ _ reject
+^https?://statc\.mytuner\.mobi/media/banners/ _ reject
+^https?://static\.cnbetacdn\.com/assets/adv _ reject
+^https?://static\.iask\.cn/m-v20161228/js/common/adAudit\.min\.js(?:\?|$) _ reject
+^https?://v\.17173\.com/api/Allyes/ _ reject
+^https?://wmedia-track\.uc\.cn(?::[0-9]+)?(?:[/?]|$) _ reject
+^https?://www\.ft\.com/__origami/service/image/v2/images/raw/https%3A%2F%2Fcreatives\.ftimg\.net%2Fads(?:%2[Ff]|[/?]|$) _ reject
+^https?://www\.lianbijr\.com/adPage/ _ reject
+
+# 可选的软件主页跳转，默认关闭。确认目标后再逐条去掉行首的注释。
+# 仅匹配首页，不转发用户路径和参数。
+# ^https?://(?:www\.)?bartender\.cc/?$ https://cn.seagullscientific.com 302
+# ^https?://(?:www\.)?betterzip\.net/?$ https://macitbetter.com/ 302
+# ^https?://(?:www\.)?beyondcompare\.cc/?$ https://www.scootersoftware.com/ 302
+# ^https?://(?:www\.)?codesoftchina\.com/?$ https://www.teklynx.com/ 302
+# ^https?://(?:www\.)?coreldrawchina\.com/?$ https://www.coreldraw.com/cn/ 302
+# ^https?://(?:www\.)?crossoverchina\.com/?$ https://www.codeweavers.com/ 302
+# ^https?://(?:www\.)?easyrecoverychina\.com/?$ https://www.ontrack.com/ 302
+# ^https?://(?:www\.)?ediuschina\.com/?$ https://www.grassvalley.com/ 302
+# ^https?://(?:www\.)?flstudiochina\.com/?$ https://www.image-line.com/flstudio/ 302
+# ^https?://(?:www\.)?formysql\.com/?$ https://www.navicat.com.cn 302
+# ^https?://(?:www\.)?guitarpro\.cc/?$ https://www.guitar-pro.com/ 302
+# ^https?://(?:www\.)?huishenghuiying\.com\.cn/?$ https://www.corel.com/cn/ 302
+# ^https?://(?:www\.)?iconworkshop\.cn/?$ https://www.axialis.com/iconworkshop/ 302
+# ^https?://(?:www\.)?imindmap\.cc/?$ https://imindmap.com/zh-cn/ 302
+# ^https?://(?:www\.)?keyshot\.cc/?$ https://www.keyshot.com/ 302
+# ^https?://(?:www\.)?mindmanager\.cc/?$ https://www.mindjet.com/ 302
+# ^https?://(?:www\.)?mindmapper\.cc/?$ https://mindmapper.com 302
+# ^https?://(?:www\.)?mycleanmymac\.com/?$ https://macpaw.com/cleanmymac 302
+# ^https?://(?:www\.)?nicelabel\.cc/?$ https://www.nicelabel.com/ 302
+# ^https?://(?:www\.)?ntfsformac\.cc/?$ https://www.tuxera.com/products/tuxera-ntfs-for-mac-cn/ 302
+# ^https?://(?:www\.)?ntfsformac\.cn/?$ https://www.paragon-software.com/ufsdhome/zh/ntfs-mac/ 302
+# ^https?://(?:www\.)?overturechina\.com/?$ https://sonicscores.com/overture/ 302
+# ^https?://(?:www\.)?passwordrecovery\.cn/?$ https://cn.elcomsoft.com/aopr.html 302
+# ^https?://(?:www\.)?pdfexpert\.cc/?$ https://pdfexpert.com/zh 302
+# ^https?://(?:www\.)?ultraiso\.net/?$ https://cn.ezbsystems.com/ultraiso/ 302
+# ^https?://(?:www\.)?xmindchina\.net/?$ https://www.xmind.cn/ 302
+# ^https?://(?:www\.)?xshellcn\.com/?$ https://www.netsarang.com/products/xsh_overview.html 302
+# ^https?://(?:www\.)?yuanchengxiezuo\.com/?$ https://www.teamviewer.com/zhcn/ 302
