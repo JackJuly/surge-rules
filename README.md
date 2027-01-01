@@ -1,6 +1,6 @@
 # Surge Rules
 
-[URL 重写合集](modules/URL-Rewrite.sgmodule) 将 URL 拦截和跳转集中到一个可独立开关的模块中。安装这个模块即可使用重写功能。仓库还提供两个可选的域名规则集。
+[URL 重写合集](modules/URL-Rewrite.sgmodule) 将 URL 拦截和跳转集中到一个可独立开关的模块中。安装这个模块即可使用重写功能。仓库另提供 Apple、Claude 与 OpenAI 分流规则集。
 
 ## 安装 URL 重写合集
 
@@ -32,7 +32,21 @@ open 'surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJack
 
 模块仅包含 `[URL Rewrite]`。处理 HTTPS 需要请求经过 Surge 的 HTTP 引擎，且目标主机已在有效的 MITM 解密范围内。请按需限定解密范围。模块本身不添加解密主机、证书、脚本、节点或分流规则。
 
-## 可选域名分流
+## Apple 分流
+
+在主配置的 `[Rule]` 中，用下面两行替换原有的 Apple、Siri、Podcasts 和 Apple News 同策略规则。保留先于 Apple 的进程和域名例外，按需把 `Apple` 换成本机已有的策略名。
+
+```ini
+DOMAIN,time.apple.com,DIRECT
+RULE-SET,https://raw.githubusercontent.com/JackJuly/surge-rules/main/rules/Apple.list,Apple,update-interval=86400
+```
+
+- [Apple.list](rules/Apple.list) 共 1,616 条。`apple.com` 后缀已覆盖 Apple News 的两个主机名，也会覆盖 `time.apple.com`，所以时间同步直连必须写在上方。不要再重复加载以下三份上游文件。
+- 合并保留了 Siri 设置扩展、Podcasts 的 macOS 进程路径，以及 `apple-relay.cloudflare.com`、`apple-relay.fastly-edge.com` 和 `cp4.cloudflare.com` 三个精确匹配。13 条 IPv4 和 IPv6 网段规则均带 `no-resolve`，不会为了检查 IP 单独触发 DNS 查询。
+- 本表与上游全量版一样，也会匹配 `akadns.net`、`digicert.com` 等共享域名和 `trustd`、`Music`、`TV` 等进程，覆盖范围超出 Apple 自有域名。需要单独处理的请求应在引用前匹配。
+- 此文件由本地规则和 blackmatrix7/ios_rule_script 的 [Apple.list](https://github.com/blackmatrix7/ios_rule_script/blob/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Surge/Apple/Apple.list)、[Apple_All.list](https://github.com/blackmatrix7/ios_rule_script/blob/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Surge/Apple/Apple_All.list)、[AppleNews.list](https://github.com/blackmatrix7/ios_rule_script/blob/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Surge/AppleNews/AppleNews.list) 合并去重。它是一次合并的快照，Surge 定期刷新本仓库的版本。该规则集沿用上游的 [GPL v2 许可](LICENSES/Apple-GPL-2.0.txt)。
+
+## Claude 和 OpenAI 分流
 
 [Claude.list](rules/Claude.list) 和 [OpenAI.list](rules/OpenAI.list) 分别包含 8 条和 4 条域名后缀规则。按需选用，把引用行放到主配置已有的 `[Rule]` 中，并将 `Claude`、`OpenAI` 换成本机已有的策略名。
 
