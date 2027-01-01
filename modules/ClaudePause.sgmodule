@@ -1,0 +1,14 @@
+#!name=ClaudePause
+#!desc=手动暂停 Claude 和 Anthropic。启用后拒绝发往 8 个域名及其子域的新请求，包括代理请求。关闭后恢复原有分流。
+#!category=Personal
+#!system=mac
+
+[Rule]
+DOMAIN-SUFFIX,anthropic.com,REJECT,pre-matching
+DOMAIN-SUFFIX,claude.ai,REJECT,pre-matching
+DOMAIN-SUFFIX,claude.com,REJECT,pre-matching
+DOMAIN-SUFFIX,claudeusercontent.com,REJECT,pre-matching
+DOMAIN-SUFFIX,claudemcpcontent.com,REJECT,pre-matching
+DOMAIN-SUFFIX,claude.dev,REJECT,pre-matching
+DOMAIN-SUFFIX,claude.app,REJECT,pre-matching
+DOMAIN-SUFFIX,anthropic.com.cn,REJECT,pre-matching

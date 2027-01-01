@@ -32,6 +32,21 @@ open 'surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJack
 
 模块仅包含 `[URL Rewrite]`。处理 HTTPS 需要请求经过 Surge 的 HTTP 引擎，且目标主机已在有效的 MITM 解密范围内。请按需限定解密范围。模块本身不添加解密主机、证书、脚本、节点或分流规则。
 
+## 手动暂停 Claude（Surge Mac）
+
+[ClaudePause](modules/ClaudePause.sgmodule) 是一个手动开关。**平时保持关闭，需要暂停时再启用。** 它内置了 [Claude.list](rules/Claude.list) 当前的 8 条域名后缀规则，安装后无需单独加载规则集，也无需修改主配置。
+
+在 Surge 的模块管理中选择「从 URL 安装」，粘贴下方地址。若已安装同名本地版，请先停用旧版，只保留一个 `ClaudePause`。
+
+```text
+https://raw.githubusercontent.com/JackJuly/surge-rules/main/modules/ClaudePause.sgmodule
+```
+
+- **暂停访问**。在 `Personal` 分类中启用 `ClaudePause`。在规则模式下，[预匹配拒绝](https://manual.nssurge.com/policies/reject.html) 先于普通进程和域名规则生效。只要 Surge 能识别出目标域名，原本走代理的请求和虚拟机经 Surge 转发的请求也会被拦截。
+- **恢复访问**。关闭模块并等待配置重载。若应用仍缓存了之前的 DNS 结果，稍后重试或重开应用。
+
+模块不会主动断开已有连接，也不会在节点故障时自动开启。Surge 停止运行或流量绕过 Surge 时，模块无法拦截请求。
+
 ## 自定义 Proxy 域名
 
 [Proxy.list](rules/Proxy.list) 仅含域名匹配条件，保留了 `DOMAIN` 精确匹配与 `DOMAIN-SUFFIX` 后缀匹配的区别。应用进程规则、IP 规则及其他订阅继续由主配置管理。
