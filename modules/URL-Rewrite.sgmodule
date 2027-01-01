@@ -1,5 +1,6 @@
 #!name=URL 重写合集
 #!desc=包含广告与统计请求拦截、购物网站 HTTPS 升级及 Google 域名跳转。Google 跳转保留路径和查询参数。软件主页跳转默认关闭。
+#!category=Personal
 
 [URL Rewrite]
 # Surge Mac 6
