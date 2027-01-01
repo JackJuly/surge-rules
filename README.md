@@ -1,6 +1,6 @@
 # Surge Rules
 
-[URL 重写合集](modules/URL-Rewrite.sgmodule) 将 URL 拦截和跳转集中到一个可独立开关的模块中。安装这个模块即可使用重写功能。仓库另提供 Apple、Claude 与 OpenAI 分流规则集。
+[URL 重写合集](modules/URL-Rewrite.sgmodule) 将 URL 拦截和跳转集中到一个可独立开关的模块中。安装这个模块即可使用重写功能。仓库另提供自定义 Proxy 域名、Apple、Claude 与 OpenAI 分流规则集。
 
 ## 安装 URL 重写合集
 
@@ -31,6 +31,18 @@ open 'surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FJack
 | 软件官网跳转 | 28 | 文件末尾保留为注释，默认关闭 |
 
 模块仅包含 `[URL Rewrite]`。处理 HTTPS 需要请求经过 Surge 的 HTTP 引擎，且目标主机已在有效的 MITM 解密范围内。请按需限定解密范围。模块本身不添加解密主机、证书、脚本、节点或分流规则。
+
+## 自定义 Proxy 域名
+
+[Proxy.list](rules/Proxy.list) 仅含域名匹配条件，保留了 `DOMAIN` 精确匹配与 `DOMAIN-SUFFIX` 后缀匹配的区别。应用进程规则、IP 规则及其他订阅继续由主配置管理。
+
+在已有的 `[Rule]` 里加入一行，最后的 `Proxy` 指向本机同名策略或策略组。
+
+```ini
+RULE-SET,https://raw.githubusercontent.com/JackJuly/surge-rules/main/rules/Proxy.list,Proxy,update-interval=86400
+```
+
+先放必须优先的拒绝规则、指定出口的进程规则和域名例外，再放这条引用。规则集里包括 `stripe.com` 后缀，如果某个子域名需要其他策略，记得把该例外放在前面。确认资源加载成功后，只移除主配置中已迁入清单、同样匹配到 `Proxy` 的域名行。其余 `RULE-SET` 引用照常保留。
 
 ## Apple 分流
 

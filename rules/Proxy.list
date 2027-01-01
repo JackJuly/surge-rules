@@ -1,0 +1,55 @@
+# NAME: Proxy
+# Exact hosts and domain suffixes only. Set the policy in the Surge profile.
+
+# DOMAIN (12)
+DOMAIN,assets.kayako.com
+DOMAIN,cdn.binary.ninja
+DOMAIN,dap.digitalgov.gov
+DOMAIN,download.pytorch.org
+DOMAIN,en.fofa.info
+DOMAIN,test.mensa.no
+DOMAIN,urlquery.net
+DOMAIN,www.herokucdn.com
+DOMAIN,www.tradingview.com
+DOMAIN,www.yuque.com
+DOMAIN,www.zhichaoguo.cn
+DOMAIN,wy.zone.ci
+
+# DOMAIN-SUFFIX (37)
+DOMAIN-SUFFIX,4chan.org
+DOMAIN-SUFFIX,about.me
+DOMAIN-SUFFIX,bullionvault.com
+DOMAIN-SUFFIX,cargo.site
+DOMAIN-SUFFIX,cdn.mozilla.net
+DOMAIN-SUFFIX,chatcut.io
+DOMAIN-SUFFIX,credential.net
+DOMAIN-SUFFIX,csb.app
+DOMAIN-SUFFIX,discord.com
+DOMAIN-SUFFIX,district.in
+DOMAIN-SUFFIX,dnslog.cn
+DOMAIN-SUFFIX,docsend.com
+DOMAIN-SUFFIX,figma.com
+DOMAIN-SUFFIX,florafauna.ai
+DOMAIN-SUFFIX,github.com
+DOMAIN-SUFFIX,gotinder.com
+DOMAIN-SUFFIX,guhuizhouta.com
+DOMAIN-SUFFIX,hackerone-user-content.com
+DOMAIN-SUFFIX,interactivebrokers.com
+DOMAIN-SUFFIX,intercomassets.com
+DOMAIN-SUFFIX,linux.do
+DOMAIN-SUFFIX,lottie.host
+DOMAIN-SUFFIX,mendix.com
+DOMAIN-SUFFIX,notion.so
+DOMAIN-SUFFIX,osint.industries
+DOMAIN-SUFFIX,phenompeople.com
+DOMAIN-SUFFIX,proton.me
+DOMAIN-SUFFIX,pstmn.io
+DOMAIN-SUFFIX,r2.dev
+DOMAIN-SUFFIX,robinhood.com.red
+DOMAIN-SUFFIX,sail-horizon.com
+DOMAIN-SUFFIX,stripe.com
+DOMAIN-SUFFIX,stripecdn.com
+DOMAIN-SUFFIX,tablecheck.com
+DOMAIN-SUFFIX,thinkific.com
+DOMAIN-SUFFIX,typeform.com
+DOMAIN-SUFFIX,virtuals.io
